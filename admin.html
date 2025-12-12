@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Biblioteca | Admin</title>
+
+  <link rel="stylesheet" href="admin.css">
+
+  <!-- 🔵 Flatpickr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+  <!-- 🔥 Chart.js (NECESARIO PARA LAS GRÁFICAS DE REPORTES) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="page-admin">
+
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">⚙️</div>
+        <div class="sidebar-brand">
+          <div class="sidebar-title">Panel Admin</div>
+          <div class="sidebar-sub">Biblioteca COBATAB</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+
+        <button class="sidebar-item active" data-view="dashboard">
+          <span class="sidebar-icon">📊</span>Dashboard
+        </button>
+
+        <button class="sidebar-item" data-view="pendientes">
+          <span class="sidebar-icon">📬</span>Solicitudes
+        </button>
+
+        <button class="sidebar-item" data-view="qr">
+          <span class="sidebar-icon">🔍</span>Acciones QR
+        </button>
+
+        <button class="sidebar-item" data-view="prestamos">
+          <span class="sidebar-icon">📘</span>Préstamos
+        </button>
+
+        <button class="sidebar-item" data-view="alta">
+          <span class="sidebar-icon">➕</span>Registrar Libro
+        </button>
+
+        <button class="sidebar-item" data-view="libros">
+          <span class="sidebar-icon">📚</span>Libros Activos
+        </button>
+
+        <button class="sidebar-item" data-view="alumnos">
+          <span class="sidebar-icon">👥</span>Alumnos
+        </button>
+
+        <!-- 🔥 NUEVO BOTÓN SANCIONADOS -->
+        <button class="sidebar-item" data-view="sancionados">
+          <span class="sidebar-icon">🚫</span>Sancionados
+        </button>
+
+        <!-- 🔥 NUEVO BOTÓN REPORTES -->
+        <button class="sidebar-item" data-view="reportes">
+          <span class="sidebar-icon">📈</span>Reportes
+        </button>
+
+        <div class="sidebar-separator"></div>
+
+        <button class="sidebar-item" id="logoutBtn">
+          <span class="sidebar-icon">⏏</span>Cerrar sesión
+        </button>
+      </nav>
+    </aside>
+
+
+    <!-- MAIN -->
+    <div class="app-main">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-user">
+          <div class="topbar-user-texts">
+            <div id="topUserName" class="topbar-user-name">Admin</div>
+            <div id="topUserEmail" class="topbar-user-email small">correo@cobatab.edu.mx</div>
+          </div>
+          <div class="topbar-user-avatar" id="profileTopAvatar">A</div>
+        </div>
+      </header>
+
+
+      <div class="app-content">
+
+        <!-- PERFIL -->
+        <aside class="profile-panel">
+          <div class="card profile-card">
+
+            <div class="profile-header">
+              <div id="profileAvatar" class="profile-avatar">A</div>
+              <div>
+                <div id="profileName" class="profile-name">Admin</div>
+                <div id="profileEmail" class="profile-email small">correo@cobatab.edu.mx</div>
+              </div>
+            </div>
+
+            <div class="profile-stats">
+              <div class="profile-stat blue">
+                <div class="small">Pendientes</div>
+                <div id="statPendientes" class="profile-stat-number">0</div>
+              </div>
+
+              <div class="profile-stat green">
+                <div class="small">Libros Activos</div>
+                <div id="statLibros" class="profile-stat-number">0</div>
+              </div>
+
+              <div class="profile-stat purple">
+                <div class="small">Acciones QR</div>
+                <div id="statQR" class="profile-stat-number">0</div>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="app-main-content">
+
+          <!-- DASHBOARD -->
+          <section id="view-dashboard" class="view">
+            <h1 class="page-title">Dashboard administrativo</h1>
+            <p class="page-subtitle small">Resumen general del sistema</p>
+          </section>
+
+
+
+          <!-- SOLICITUDES PENDIENTES -->
+          <section id="view-pendientes" class="view hidden">
+            <h1 class="page-title">Solicitudes pendientes</h1>
+
+            <div class="card">
+              <table class="table" id="tblPend">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Alumno</th>
+                    <th>Libro</th>
+                    <th>Solicitado</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+
+
+          <!-- QR -->
+          <section id="view-qr" class="view hidden">
+            <h1 class="page-title">Acciones rápidas con QR</h1>
+
+            <div class="card">
+              <input id="qr" class="input" placeholder="Pega el token QR aquí">
+
+              <div class="row" style="margin-top:10px; gap:10px;">
+                <button class="btn" id="entregar">Confirmar entrega</button>
+                <button class="btn secondary" id="devolver">Registrar devolución</button>
+                <button class="btn ghost" id="scanToggle">Escanear con cámara</button>
+              </div>
+
+              <div id="msg" class="small" style="margin-top:8px;"></div>
+
+              <video id="video" playsinline style="width:260px;margin-top:10px;border-radius:12px;display:none;"></video>
+              <canvas id="canvas" style="display:none;"></canvas>
+            </div>
+          </section>
+
+
+
+          <!-- PRÉSTAMOS -->
+          <section id="view-prestamos" class="view hidden">
+            <h1 class="page-title">Préstamos</h1>
+            <p class="page-subtitle small">Control de préstamos activos y su historial.</p>
+
+            <div class="grid-two">
+
+              <!-- ACTIVOS -->
+              <div class="card">
+                <div class="section-header">
+                  <h2 class="section-title">Préstamos activos</h2>
+                  <span id="countPrestamosActivos" class="pill pill-soft pill-green">0 activos</span>
+                </div>
+
+                <table class="table table-small" id="tblPrestamosActivos">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Alumno</th>
+                      <th>Libro</th>
+                      <th>Préstamo</th>
+                      <th>Devolución</th>
+                      <th>Estado</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+
+              <!-- HISTORIAL -->
+              <div class="card">
+                <div class="section-header">
+                  <h2 class="section-title">Historial de préstamos</h2>
+                </div>
+
+                <table class="table table-small" id="tblPrestamosHistorial">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Alumno</th>
+                      <th>Libro</th>
+                      <th>Préstamo</th>
+                      <th>Devolución</th>
+                      <th>Real</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+
+            </div>
+          </section>
+
+
+
+          <!-- REGISTRAR LIBRO -->
+          <section id="view-alta" class="view hidden">
+            <h1 class="page-title">Registrar libro</h1>
+
+            <div class="card">
+              <form id="formLibro">
+
+                <input class="input" name="titulo" placeholder="Título" required>
+                <input class="input" name="autor" placeholder="Autor" required>
+                <input class="input" name="editorial" placeholder="Editorial" required>
+
+                <label class="small" for="selectCategoria">Categoría</label>
+                <select class="input" id="selectCategoria" name="categoria_id" required></select>
+
+                <textarea class="input" name="sinopsis" placeholder="Sinopsis" required></textarea>
+                <input class="input" name="estado_fisico" placeholder="Estado físico" required>
+                <input class="input" name="tags" placeholder="Tags">
+
+                <input type="file" name="portada" accept="image/*">
+
+                <button class="btn" type="submit">Guardar libro</button>
+                <div id="msgLibro" class="small" style="margin-top:6px;"></div>
+              </form>
+            </div>
+          </section>
+
+
+
+          <!-- LIBROS ACTIVOS -->
+          <section id="view-libros" class="view hidden">
+            <h1 class="page-title">Libros activos</h1>
+
+            <div class="card">
+              <table class="table" id="tblLibrosAdmin">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+
+
+          <!-- ALUMNOS -->
+          <section id="view-alumnos" class="view hidden">
+            <h1 class="page-title">Gestión de alumnos</h1>
+            <p class="page-subtitle small">Buscar, registrar y modificar alumnos.</p>
+
+            <div class="card" style="margin-bottom:20px;">
+              <div class="row" style="gap:10px;">
+                <input class="input" id="buscarAlumno" placeholder="Buscar por nombre, matrícula o correo">
+                <button class="btn" id="btnBuscarAlumno">Buscar</button>
+                <button class="btn secondary" id="btnNuevoAlumno">Registrar nuevo</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <table class="table" id="tblAlumnos">
+                <thead>
+                  <tr>
+                    <th>Matrícula</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Número</th>
+                    <th>Estado</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+
+
+          <!-- 🔥 NUEVA VISTA: SANCIONADOS -->
+          <section id="view-sancionados" class="view hidden">
+            <h1 class="page-title">Alumnos sancionados</h1>
+            <p class="page-subtitle small">Lista de alumnos actualmente suspendidos en el sistema.</p>
+
+            <div class="card">
+              <table class="table" id="tblSancionados">
+                <thead>
+                  <tr>
+                    <th>Matrícula</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Número</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+
+
+          <!-- 🔥 NUEVA VISTA: REPORTES CON GRÁFICAS -->
+          <section id="view-reportes" class="view hidden">
+
+            <h1 class="page-title">Reportes mensuales</h1>
+            <p class="page-subtitle small">Consulta general del movimiento de la biblioteca</p>
+
+            <!-- FILTROS -->
+            <div class="card" style="margin-bottom:16px;">
+              <div class="row" style="gap:10px;">
+                <select id="filtroMesReportes" class="input" style="max-width:120px;"></select>
+                <select id="filtroAnioReportes" class="input" style="max-width:120px;"></select>
+                <button class="btn" id="btnGenerarReportes">Generar</button>
+              </div>
+            </div>
+
+            <!-- RESUMEN -->
+            <div class="card">
+              <h2 class="section-title">Resumen del periodo</h2>
+
+              <table class="table" id="tblResumenReportes">
+                <tbody></tbody>
+              </table>
+            </div>
+
+
+            <!-- GRÁFICAS -->
+            <div class="grid-two" style="margin-top:16px;">
+              <div class="card" style="min-height:260px;">
+                <h2 class="section-title">Préstamos por estado</h2>
+                <div style="height:220px;"><canvas id="chartPrestamosEstado"></canvas></div>
+              </div>
+
+              <div class="card" style="min-height:260px;">
+                <h2 class="section-title">Libros más prestados</h2>
+                <div style="height:220px;"><canvas id="chartLibrosTop"></canvas></div>
+              </div>
+            </div>
+
+            <div class="grid-two" style="margin-top:16px;">
+              <div class="card" style="min-height:260px;">
+                <h2 class="section-title">Alumnos más activos</h2>
+                <div style="height:220px;"><canvas id="chartAlumnosTop"></canvas></div>
+              </div>
+
+              <div class="card" style="min-height:260px;">
+                <h2 class="section-title">Sanciones por día</h2>
+                <div style="height:220px;"><canvas id="chartSanciones"></canvas></div>
+              </div>
+            </div>
+
+          </section>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODALES ORIGINALES (NO TOCADOS) -->
+  <div id="modalEdit" class="modal-bg hidden">
+    <div class="modal">
+      <h2 class="modal-title">Editar libro</h2>
+
+      <form id="formEditLibro">
+        <input class="input" name="titulo" placeholder="Título" required>
+        <input class="input" name="autor" placeholder="Autor" required>
+        <input class="input" name="editorial" placeholder="Editorial" required>
+
+        <label class="small">Categoría</label>
+        <select class="input" id="selectCategoriaEdit" name="categoria_id" required></select>
+
+        <textarea class="input" name="sinopsis" placeholder="Sinopsis"></textarea>
+        <input class="input" name="estado_fisico" placeholder="Estado físico">
+        <input class="input" name="tags" placeholder="Tags">
+
+        <label class="small">Cambiar portada (opcional)</label>
+        <input type="file" name="portada" accept="image/*">
+
+        <div class="modal-actions">
+          <button class="btn">Guardar cambios</button>
+          <button type="button" id="btnCerrarModal" class="btn ghost">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <div id="modalAlumno" class="modal-bg hidden">
+    <div class="modal">
+      <h2 class="modal-title" id="titleAlumnoModal">Registrar alumno</h2>
+
+      <form id="formAlumno">
+        <input class="input" name="matricula" placeholder="Matrícula" required>
+        <input class="input" name="nombre" placeholder="Nombre" required>
+        <input class="input" name="apellidos" placeholder="Apellidos">
+        <input class="input" name="correo_institucional" placeholder="Correo institucional">
+        <input class="input" name="numero" placeholder="Número móvil">
+        <input type="password" class="input" name="password" placeholder="Contraseña inicial">
+
+        <div class="modal-actions">
+          <button class="btn" type="submit">Guardar</button>
+          <button type="button" id="btnCerrarAlumno" class="btn ghost">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+
+  <div id="modalAprobSolicitud" class="modal-bg hidden">
+    <div class="modal">
+
+      <h2 class="modal-title">Revisar solicitud</h2>
+
+      <div class="small" id="aprobAlumno"></div>
+      <div class="small" id="aprobLibro"></div>
+      <div class="small" id="aprobFechaSolicitada"></div>
+      <div class="small" id="aprobMotivo"></div>
+
+      <hr style="margin:12px 0;">
+
+      <label class="small">Fecha de devolución:</label>
+      <input type="text" id="aprobFechaDevolucion" class="input">
+
+      <div class="modal-actions">
+        <button id="btnAprobarSolicitud" class="btn">Aprobar</button>
+        <button id="btnRechazarSolicitud" class="btn ghost">Rechazar</button>
+        <button id="cerrarModalAprob" class="btn secondary">Cancelar</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+
+</body>
+</html>

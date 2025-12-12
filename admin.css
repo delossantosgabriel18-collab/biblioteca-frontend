@@ -1,0 +1,745 @@
+/* ============================================================
+   PANEL ADMIN – DISEÑO PROFESIONAL TIPO ALUMNO
+   ============================================================ */
+
+:root{
+  --bg:#f3f4f6;
+  --card:#fff;
+  --text:#111827;
+  --muted:#6b7280;
+  --primary:#b91c1c;
+  --primary-dark:#7f1d1d;
+  --ok:#16a34a;
+  --border:#e5e7eb;
+  --purple:#6d28d9;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+}
+
+body.page-admin{
+  margin:0;
+  background:var(--bg);
+  min-height:100vh;
+  color:var(--text);
+}
+
+.app-shell{
+  display:flex;
+  min-height:100vh;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+
+.sidebar{
+  width:230px;
+  background:linear-gradient(180deg, var(--primary), var(--primary-dark));
+  color:#f9fafb;
+  display:flex;
+  flex-direction:column;
+  padding:16px 12px;
+}
+
+.sidebar-header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:4px 8px 16px;
+}
+
+.sidebar-logo{
+  width:42px;
+  height:42px;
+  border-radius:14px;
+  background:rgba(248,250,252,0.1);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+}
+
+.sidebar-brand{
+  display:flex;
+  flex-direction:column;
+}
+
+.sidebar-title{
+  font-weight:700;
+  font-size:17px;
+}
+
+.sidebar-sub{
+  font-size:11px;
+  opacity:0.85;
+}
+
+.sidebar-nav{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin-top:4px;
+}
+
+.sidebar-item{
+  border:none;
+  background:transparent;
+  color:inherit;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:14px;
+  transition:0.15s;
+}
+
+.sidebar-item:hover{
+  background:rgba(248,250,252,0.12);
+}
+
+.sidebar-item.active{
+  background:#f9fafb;
+  color:var(--primary);
+  font-weight:600;
+}
+
+.sidebar-separator{
+  margin:8px 0;
+  border-top:1px solid rgba(248,250,252,0.25);
+}
+
+.sidebar-icon{
+  width:20px;
+  text-align:center;
+}
+
+/* ============================================================
+   TOPBAR
+   ============================================================ */
+
+.topbar{
+  height:64px;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  padding:12px 20px;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+}
+
+.topbar-user{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.topbar-user-name{
+  font-size:14px;
+  font-weight:600;
+}
+
+.topbar-user-email{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.topbar-user-avatar{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:var(--primary);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:15px;
+  font-weight:600;
+}
+
+/* ============================================================
+   LAYOUT GENERAL
+   ============================================================ */
+
+.app-content{
+  flex:1;
+  display:flex;
+  padding:16px 20px;
+  gap:16px;
+}
+
+.profile-panel{
+  width:260px;
+}
+
+.app-main-content{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+}
+
+.page-title{
+  font-size:22px;
+  margin:0 0 4px;
+}
+
+.page-subtitle{
+  margin:0 0 12px;
+  color:var(--muted);
+}
+
+/* grid para préstamos activos + historial */
+.grid-two{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:16px;
+}
+
+/* ============================================================
+   PROFILE PANEL
+   ============================================================ */
+
+.profile-card{
+  padding:16px;
+}
+
+.profile-header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.profile-avatar{
+  width:48px;
+  height:48px;
+  border-radius:14px;
+  background:var(--primary);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  font-weight:600;
+}
+
+.profile-name{
+  font-size:16px;
+  font-weight:600;
+}
+
+.profile-email{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.profile-stats{
+  margin-top:12px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.profile-stat{
+  border-radius:12px;
+  padding:10px;
+  color:#111;
+}
+
+.profile-stat-number{
+  font-size:18px;
+  font-weight:700;
+  margin-top:2px;
+}
+
+.profile-stat.blue{
+  background:#eff6ff;
+}
+
+.profile-stat.green{
+  background:#ecfdf5;
+}
+
+.profile-stat.purple{
+  background:#f3e8ff;
+}
+
+/* ============================================================
+   TABLAS
+   ============================================================ */
+
+.table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.table th,
+.table td{
+  border-bottom:1px solid var(--border);
+  padding:8px;
+  text-align:left;
+  font-size:14px;
+}
+
+.table-small th,
+.table-small td{
+  font-size:13px;
+}
+
+/* ============================================================
+   FORMULARIOS
+   ============================================================ */
+
+.input{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+textarea.input{
+  resize:vertical;
+}
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+
+.btn{
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:14px;
+  transition:0.15s;
+}
+
+.btn:hover{
+  background:var(--primary-dark);
+}
+
+.btn.secondary{
+  background:#111827;
+}
+
+.btn.ghost{
+  background:#fff;
+  color:#111;
+  border:1px solid var(--border);
+}
+
+.btn[disabled]{
+  opacity:0.6;
+  cursor:not-allowed;
+}
+
+.btn-sm{
+  padding:6px 10px;
+  font-size:12px;
+}
+
+.small{
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* ============================================================
+   PILLS / ESTADOS
+   ============================================================ */
+
+.pill{
+  display:inline-flex;
+  align-items:center;
+  padding:4px 8px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:500;
+}
+
+.pill-soft{
+  background:#f3f4f6;
+  color:#374151;
+}
+
+.pill-status{
+  font-size:11px;
+}
+
+.pill-green{
+  background:#ecfdf5;
+  color:#166534;
+}
+
+.pill-yellow{
+  background:#fef9c3;
+  color:#854d0e;
+}
+
+.pill-orange{
+  background:#ffedd5;
+  color:#9a3412;
+}
+
+.pill-red{
+  background:#fee2e2;
+  color:#b91c1c;
+}
+
+.pill-gray{
+  background:#e5e7eb;
+  color:#374151;
+}
+
+/* header interno de cards */
+.section-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:8px;
+}
+
+.section-title{
+  margin:0;
+  font-size:16px;
+  font-weight:600;
+}
+
+/* ============================================================
+   QR
+   ============================================================ */
+
+#video{
+  border-radius:12px;
+  width:100%;
+}
+
+/* ============================================================
+   HIDDEN VIEWS
+   ============================================================ */
+
+.hidden{
+  display:none !important;
+}
+
+/* ============================================================
+   MEDIA QUERIES
+   ============================================================ */
+
+@media (max-width:1000px){
+  .app-content{
+    flex-direction:column;
+  }
+  .profile-panel{
+    width:100%;
+  }
+  .grid-two{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width:700px){
+  .sidebar{
+    display:none;
+    position:fixed;
+    z-index:50;
+  }
+  .sidebar.sidebar-open{
+    display:flex;
+  }
+}
+
+/* ============================================================
+   MODAL EDICIÓN LIBRO
+   ============================================================ */
+
+.modal-bg{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.modal{
+  width:420px;
+  max-width:95%;
+  background:#fff;
+  border-radius:16px;
+  border:1px solid var(--border);
+  padding:20px;
+  box-shadow:0 20px 40px rgba(15,23,42,0.35);
+}
+
+.modal-title{
+  margin:0 0 12px;
+  font-size:20px;
+  font-weight:600;
+}
+
+.modal-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  margin-top:6px;
+}
+
+/* ============================================================
+      ALUMNOS – ESTILO PROFESIONAL
+   ============================================================ */
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.alumnos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.alumnos-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+#buscarAlumno {
+  width: 260px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+/* --- TABLA DE ALUMNOS --- */
+#tblAlumnos {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#tblAlumnos th {
+  background: var(--border);
+  text-align: left;
+  padding: 10px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+#tblAlumnos td {
+  padding: 10px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* --- PASTILLAS DE ESTADO --- */
+.pill {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #fff;
+}
+
+.pill-green { background: #16a34a; }
+.pill-red { background: #b91c1c; }
+
+/* --- BOTONES PEQUEÑOS --- */
+.btn-sm {
+  padding: 5px 10px !important;
+  font-size: 13px !important;
+  border-radius: 8px !important;
+}
+
+/* ============================================================
+      MODAL DE ALUMNO
+   ============================================================ */
+
+#modalAlumno.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+#modalAlumno .modal {
+  background: var(--card);
+  width: 420px;
+  max-width: 90%;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .15);
+  animation: fadeIn .15s ease-out;
+}
+
+#modalAlumno .modal-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+#modalAlumno form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#modalAlumno .input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 15px;
+  background: #fff;
+}
+
+#modalAlumno .modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+#modalAlumno .btn {
+  padding: 8px 14px;
+}
+
+/* Animación suave del modal */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ============================================================
+   ESTILO PARA SWEETALERT (MODAL BONITO)
+============================================================ */
+.swal2-popup {
+  background: #1e1e1e !important;
+  color: #fff !important;
+  border-radius: 14px !important;
+  font-family: inherit !important;
+}
+
+.swal2-title {
+  color: #fff !important;
+  font-size: 1.4rem !important;
+}
+
+.swal2-input {
+  background: #2b2b2b !important;
+  color: #fff !important;
+  border: 1px solid #444 !important;
+  padding: 10px !important;
+  border-radius: 8px !important;
+}
+
+.swal2-input::placeholder {
+  color: #aaa !important;
+}
+
+.swal2-confirm {
+  background: #22c55e !important; /* verde */
+  color: #fff !important;
+  border-radius: 8px !important;
+  padding: 8px 18px !important;
+  border: none !important;
+  transition: 0.2s ease-in-out;
+}
+
+.swal2-confirm:hover {
+  background: #16a34a !important;
+}
+
+.swal2-cancel {
+  background: #b91c1c !important; /* rojo */
+  color: #fff !important;
+  border-radius: 8px !important;
+  padding: 8px 18px !important;
+  border: none !important;
+  transition: 0.2s ease-in-out;
+}
+
+.swal2-cancel:hover {
+  background: #991b1b !important;
+}
+
+/* ============================================================
+   ESTILO BOTÓN "BAJA" EN TABLAS
+============================================================ */
+.btn.ghost {
+  background: transparent;
+  color: #e11d48; /* rojo */
+  border: 1px solid #e11d48;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn.ghost:hover {
+  background: #e11d48;
+  color: #fff;
+}
+
+/* ============================================================
+   TABLA — HOVER Y ESTÉTICA MEJORADA
+============================================================ */
+table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ============================================================
+   PILLS (Estado)
+============================================================ */
+.pill-green {
+  background: #16a34a;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+}
+
+.pill-red {
+  background: #dc2626;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+}
+
+.pill-gray {
+  background: #6b7280;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+}
+
+/* ============================================================
+   TOAST (ya existía pero lo ponemos más bonito)
+============================================================ */
+.toast.ok {
+  background: #22c55e;
+}
+
+.toast.error {
+  background: #dc2626;
+}

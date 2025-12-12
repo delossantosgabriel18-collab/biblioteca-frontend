@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Biblioteca | Alumno</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- FLATPICKR -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+  <style>
+    /* Estilo del modal de solicitud */
+    .solicitud-modal {
+      max-width: 450px;
+    }
+    .modal-label {
+      font-weight: bold;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      display:block;
+    }
+    .input-textarea {
+      width: 100%;
+      min-height: 70px;
+      max-height: 140px;
+      resize: vertical;
+    }
+  </style>
+
+</head>
+
+<body class="page-alumno">
+
+  <div class="app-shell">
+
+    <!-- =========================================
+                SIDEBAR (IGUAL AL TUYO)
+    ========================================== -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">📚</div>
+        <div class="sidebar-brand">
+          <div class="sidebar-title">BibliotecaX</div>
+          <div class="sidebar-sub">COBATAB</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="sidebar-item active" id="nav-inicio"><span class="sidebar-icon">🏠</span><span>Inicio</span></button>
+        <button class="sidebar-item" id="nav-prestamos"><span class="sidebar-icon">📖</span><span>Mis préstamos</span></button>
+        <button class="sidebar-item" id="nav-sanciones"><span class="sidebar-icon">⚠️</span><span>Sanciones</span></button>
+        <button class="sidebar-item" id="nav-notificaciones"><span class="sidebar-icon">🔔</span><span>Notificaciones</span></button>
+
+        <div class="sidebar-separator"></div>
+
+        <button class="sidebar-item" id="nav-cerrar">
+          <span class="sidebar-icon">⏏</span>
+          <span>Cerrar sesión</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- =========================================
+                MAIN + TOPBAR (IGUAL AL TUYO)
+    ========================================== -->
+    <div class="app-main">
+      <header class="topbar">
+        <button class="topbar-menu-btn" id="btnSidebarToggle">☰</button>
+
+        <div class="topbar-search">
+          <input id="searchGlobal" class="input topbar-search-input" placeholder="Buscar libros, autores o categorías...">
+        </div>
+
+        <div class="topbar-user">
+          <div class="topbar-user-texts">
+            <div id="topUserName" class="topbar-user-name">Alumno</div>
+            <div id="topUserEmail" class="topbar-user-email small">correo@cobatab.edu.mx</div>
+          </div>
+
+          <div class="topbar-notif">
+            <button class="notif-bell-btn" id="notifBellBtn" type="button">
+              <span class="bell-icon">🔔</span>
+              <span class="notif-badge" id="notifCount" style="display:none;">0</span>
+            </button>
+
+            <div class="notif-dropdown hidden" id="notifDropdown">
+              <div class="notif-dropdown-header">Notificaciones</div>
+              <div class="notif-dropdown-list" id="notifDropdownList"></div>
+              <button class="notif-dropdown-footer" id="notifVerTodas" type="button">Ver todas</button>
+            </div>
+          </div>
+
+          <div id="topUserAvatar" class="topbar-user-avatar">A</div>
+        </div>
+      </header>
+
+      <!-- =========================================
+                  CONTENIDO (IGUAL)
+      ========================================== -->
+      <div class="app-content">
+        <div class="app-main-content">
+
+          <!-- Inicio -->
+          <section id="view-inicio" class="view">
+            <h1 class="page-title">Bienvenido a Biblioteca Digital</h1>
+            <p class="page-subtitle small">Explora nuestro catálogo y solicita los libros que desees.</p>
+
+            <div class="catalog-search-bar">
+              <div class="flex-1 autocomplete">
+                <input id="q" class="input" placeholder="Buscar por título, autor o categoría">
+                <div id="suggestions" class="autocomplete-list"></div>
+              </div>
+
+              <select id="estadoFilter" class="input catalog-estado-select">
+                <option value="todos">Todos</option>
+                <option value="disponible">Disponibles</option>
+                <option value="reservado">Reservados</option>
+                <option value="prestado">Prestados</option>
+              </select>
+
+              <button class="btn" id="buscar">Filtrar</button>
+            </div>
+
+            <div class="catalog-chips">
+              <button class="chip active" data-cat="">Todos</button>
+              <button class="chip" data-cat="Cuentos">Cuentos</button>
+              <button class="chip" data-cat="Novelas">Novelas</button>
+              <button class="chip" data-cat="Ciencia Ficción">Ciencia ficción</button>
+              <button class="chip" data-cat="Astronomía">Astronomía</button>
+              <button class="chip" data-cat="Geografía">Geografía</button>
+            </div>
+
+            <div id="list" class="grid cols-3 book-grid"></div>
+          </section>
+
+          <!-- Préstamos -->
+          <section id="view-prestamos" class="view hidden">
+            <h1 class="page-title">Mis préstamos y solicitudes</h1>
+
+            <div class="grid cols-2">
+              <div class="card">
+                <h2>Solicitudes recientes</h2>
+                <table class="table" id="tblSol">
+                  <thead><tr><th>Libro</th><th>Estado</th><th>Solicitado</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+
+              <div class="card">
+                <h2>Historial de préstamos</h2>
+                <table class="table" id="tblPre">
+                  <thead><tr><th>Libro</th><th>Estado</th><th>Devolución</th><th></th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Sanciones -->
+          <section id="view-sanciones" class="view hidden">
+            <h1 class="page-title">Sanciones</h1>
+            <div class="card">
+              <table class="table" id="tblSanc">
+                <thead><tr><th>Motivo</th><th>Vigencia</th><th>Estado</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Notificaciones -->
+          <section id="view-notificaciones" class="view hidden">
+            <h1 class="page-title">Notificaciones</h1>
+            <div class="card">
+              <table class="table" id="tblNotif">
+                <thead><tr><th>Título</th><th>Mensaje</th><th>Fecha</th><th>Estado</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ============================================
+                 PANEL DE PERFIL (IGUAL AL TUYO)
+        ============================================ -->
+        <aside class="profile-panel">
+          <div class="card profile-card">
+
+            <div class="profile-header">
+              <div id="profileAvatar" class="profile-avatar">A</div>
+              <div class="profile-name-block">
+                <div id="profileName" class="profile-name">Alumno</div>
+                <div id="profileMat" class="profile-mat small">MATRICULA</div>
+              </div>
+            </div>
+
+            <div class="profile-info">
+              <div class="profile-info-row">
+                <span class="small">Email institucional</span>
+                <span id="profileEmail" class="profile-email small">correo@cobatab.edu.mx</span>
+              </div>
+            </div>
+
+            <div class="profile-stats">
+              <div class="profile-stat blue">
+                <div class="small">Préstamos activos</div>
+                <div id="statPrestamos" class="profile-stat-number">0</div>
+              </div>
+              <div class="profile-stat green">
+                <div class="small">Sanciones act.</div>
+                <div id="statSanciones" class="profile-stat-number">0</div>
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <input type="file" id="inputProfilePhoto" accept="image/*" class="hidden-file-input">
+
+              <button class="btn small-btn btn-full" id="btnChangePhoto">Cambiar foto de perfil</button>
+              <button class="btn ghost small-btn btn-full" id="btnChangePass">Cambiar contraseña</button>
+              <button class="btn secondary small-btn btn-full" id="btnLogoutProfile">Cerrar sesión</button>
+            </div>
+
+            <div class="profile-config">
+              <h3 class="profile-config-title">Configuración</h3>
+
+              <label class="config-item"><input type="checkbox" id="cfgNotifEmail"> Notificaciones por correo</label>
+              <label class="config-item"><input type="checkbox" id="cfgRecordatorios"> Recordatorios generales</label>
+              <label class="config-item"><input type="checkbox" id="cfgAlertasVencimiento"> Alertas de vencimiento</label>
+              <label class="config-item"><input type="checkbox" id="cfgNoticias"> Noticias y avisos</label>
+
+              <button class="btn btn-save-config" id="btnSaveConfig">Guardar configuración</button>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+          MODAL INFO LIBRO (TUYO)
+  ============================ -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitulo">Título del libro</h2>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-meta">
+          <div><strong>Autor:</strong> <span id="modalAutor"></span></div>
+          <div><strong>Categoría:</strong> <span id="modalCategoria"></span></div>
+          <div><strong>Estado físico:</strong> <span id="modalEstadoFisico"></span></div>
+          <div><strong>Tags:</strong> <span id="modalTags"></span></div>
+          <div><strong>Disponibilidad:</strong> <span id="modalDisponibilidad"></span></div>
+        </div>
+
+        <hr>
+
+        <div>
+          <h3>Sinopsis</h3>
+          <p id="modalSinopsis" class="small"></p>
+        </div>
+      </div>
+
+      <div class="modal-footer small">Esta es solo información descriptiva.</div>
+    </div>
+  </div>
+
+  <!-- ===============================================
+        MODAL NUEVO PARA SOLICITAR LIBRO (AQUÍ ESTA)
+  =============================================== -->
+  <div id="solicitudModal" class="modal-overlay hidden">
+    <div class="modal solicitud-modal">
+
+      <div class="modal-header">
+        <h3>Solicitar libro</h3>
+        <button class="modal-close" id="solicitudModalClose">&times;</button>
+      </div>
+
+      <div class="modal-body">
+
+        <label class="modal-label">Fecha sugerida (máx. 10 días)</label>
+        <input id="solicitudFecha" class="input">
+
+        <label class="modal-label">Motivo</label>
+        <textarea id="solicitudMotivo" class="input input-textarea" maxlength="120"
+          placeholder="Ejemplo: Lo necesito para estudiar, tarea, proyecto..."></textarea>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn" id="btnEnviarSolicitud" style="width:100%">Enviar solicitud</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ====================================
+            QR • CAMBIO PASS • AVATAR
+     (IGUAL AL TUYO, NO SE TOCÓ NADA)
+  ==================================== -->
+  
+  <div id="qrModal" class="modal-overlay hidden">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 id="qrModalTitulo">QR del préstamo</h3>
+        <button class="modal-close" id="qrModalCloseBtn">×</button>
+      </div>
+      <div class="modal-body" style="text-align:center">
+        <img id="qrModalImg" src="" style="width:230px;margin:10px auto;display:block;">
+        <p id="qrModalToken" class="small"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="qrModalBtnCerrar" style="width:100%">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="passModal" class="modal-overlay hidden">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-header">
+        <h3>Cambiar contraseña</h3>
+        <button class="modal-close" id="passModalCloseBtn">×</button>
+      </div>
+
+      <div class="modal-body">
+
+        <label>Contraseña actual</label>
+        <div class="input password-wrapper">
+          <input type="password" id="passActual" class="input pass-input">
+          <span class="pass-eye" data-target="passActual">👁</span>
+        </div>
+
+        <label>Nueva contraseña</label>
+        <div class="input password-wrapper">
+          <input type="password" id="passNueva" class="input pass-input">
+          <span class="pass-eye" data-target="passNueva">👁</span>
+        </div>
+
+        <label>Confirmar nueva contraseña</label>
+        <div class="input password-wrapper">
+          <input type="password" id="passConfirm" class="input pass-input">
+          <span class="pass-eye" data-target="passConfirm">👁</span>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn" id="btnPassGuardar" style="width:100%">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="avatarModal" class="modal-overlay hidden">
+    <div class="modal avatar-modal">
+      <img id="avatarBigImg" src="" class="avatar-big">
+    </div>
+  </div>
+
+  <!-- LIBS -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="app.js"></script>
+  <script src="alumno.js"></script>
+
+</body>
+</html>
